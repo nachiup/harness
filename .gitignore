@@ -1,0 +1,11 @@
+# per-worktree runtime state: task contract copy, clock, stop-hook counters, BLOCKED.md
+.harness/
+# run traces (kept in the main checkout, outside git)
+traces/
+harness/evals/results/
+.env*
+secrets/
+node_modules/
+.venv/
+__pycache__/
+.DS_Store

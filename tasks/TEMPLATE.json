@@ -1,0 +1,16 @@
+{
+  "id": "412-login-uppercase",
+  "goal": "Fix login failing when the email has uppercase letters",
+  "why": "Support tickets show users typing Name@Company.com get 'invalid credentials'",
+  "context": ["src/auth/service.ts", "docs/auth.md"],
+  "files_to_change": ["src/auth/service.ts", "tests/auth/login-uppercase.test.ts"],
+  "non_goals": ["Do not touch the SSO path", "No new dependencies"],
+  "test_first": true,
+  "done_when": [
+    "harness/gate.sh exits 0",
+    "new test tests/auth/login-uppercase.test.ts exists and passes",
+    "existing login tests pass unchanged"
+  ],
+  "budget": { "minutes": 45, "rounds": 4 },
+  "feature_id": "auth-03"
+}

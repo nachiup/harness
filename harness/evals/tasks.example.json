@@ -1,0 +1,29 @@
+[
+  {
+    "id": "orders-missing-id",
+    "contract": {
+      "id": "eval-orders-missing-id",
+      "goal": "POST /orders without an id returns HTTP 400 with a JSON error",
+      "why": "Clients currently get a 500 and retry forever",
+      "done_when": [
+        "harness/gate.sh exits 0",
+        "a new test covers POST /orders without id"
+      ],
+      "non_goals": [
+        "Do not change other endpoints"
+      ],
+      "budget": {
+        "minutes": 20,
+        "rounds": 4
+      },
+      "context": [
+        "src/routes/orders.ts"
+      ],
+      "files_to_change": [
+        "src/routes/orders.ts"
+      ],
+      "test_first": true
+    },
+    "check": "npm test --silent -- orders"
+  }
+]
